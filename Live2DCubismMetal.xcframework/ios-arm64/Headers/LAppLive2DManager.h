@@ -28,7 +28,7 @@ typedef NS_ENUM(NSUInteger, SelectTarget)
 @property (nonatomic) Csm::csmVector<LAppModel*> models; //モデルインスタンスのコンテナ
 @property (nonatomic) Csm::csmInt32 sceneIndex; //表示するシーンのインデックス値
 @property (nonatomic) SelectTarget renderTarget;
-@property (nonatomic) Csm::Rendering::CubismOffscreenSurface_Metal* renderBuffer;
+@property (nonatomic) Csm::Rendering::CubismRenderTarget_Metal* renderBuffer;
 @property (nonatomic) LAppSprite* sprite;
 @property (nonatomic) LAppModelSprite* modelSprite;
 @property (nonatomic) MTLRenderPassDescriptor* renderPassDescriptor;
