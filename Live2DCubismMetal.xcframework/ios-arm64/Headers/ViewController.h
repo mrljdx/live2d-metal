@@ -132,7 +132,7 @@
  * @param b 蓝色分量
  * @param areaName 区域名称
  */
-- (void)drawClickableAreaWireframe:(const float*)vertices 
+- (void)drawClickableAreaWireframe:(const float*)vertices
                        vertexCount:(int)vertexCount
                        r:(float)r g:(float)g b:(float)b
                        areaName:(NSString*)areaName;

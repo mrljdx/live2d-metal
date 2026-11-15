@@ -9,10 +9,11 @@
 #define LAppModel_h
 
 #import <CubismFramework.hpp>
+#import "LAppLipSyncInput.hpp"
 #import <Model/CubismUserModel.hpp>
 #import <ICubismModelSetting.hpp>
 #import <Type/csmRectF.hpp>
-#import <Rendering/Metal/CubismOffscreenSurface_Metal.hpp>
+#import <Rendering/Metal/CubismRenderTarget_Metal.hpp>
 
 /**
  * @brief ユーザーが実際に使用するモデルの実装クラス<br>
@@ -113,7 +114,7 @@ public:
     /**
      * @brief   別ターゲットに描画する際に使用するバッファの取得
      */
-    Csm::Rendering::CubismOffscreenSurface_Metal& GetRenderBuffer();
+    Csm::Rendering::CubismRenderTarget_Metal& GetRenderBuffer();
 
     /**
      * @brief   モデルセッティングを取得する
@@ -206,10 +207,10 @@ private:
     const Csm::CubismId* _idParamEyeBallX; ///< パラメータID: ParamEyeBallX
     const Csm::CubismId* _idParamEyeBallY; ///< パラメータID: ParamEyeBallXY
 
-    Live2D::Cubism::Framework::Rendering::CubismOffscreenSurface_Metal _renderBuffer;
+    Live2D::Cubism::Framework::Rendering::CubismRenderTarget_Metal _renderBuffer;
 
-    Csm::csmFloat32 _lipSyncValue;      ///< リップシンクの値(0.0〜1.0)
-    Csm::csmFloat32 _lipSyncSensitivity; ///< リップシンクの感度調整係数
+    Csm::csmBool _motionUpdated = false;
+    LAppLipSyncInput _lipSyncInput;
 };
 
 #endif /* LAppModel_h */
