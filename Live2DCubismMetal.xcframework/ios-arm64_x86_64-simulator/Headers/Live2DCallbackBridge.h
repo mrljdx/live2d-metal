@@ -15,6 +15,13 @@ typedef void (*MotionFinishedCallback)(void);
 @interface Live2DCallbackBridge : NSObject
 
 + (instancetype)sharedInstance;
++ (NSArray<NSString *> * _Nullable)modelSnapshot;
++ (NSString * _Nullable)modelControlsJson;
++ (BOOL)setParameterOverride:(int64_t)modelId identifier:(NSString * _Nonnull)identifier value:(float)value enabled:(BOOL)enabled;
++ (BOOL)setPartOpacityOverride:(int64_t)modelId identifier:(NSString * _Nonnull)identifier opacity:(float)opacity enabled:(BOOL)enabled;
++ (BOOL)clearModelOverrides:(int64_t)modelId;
++ (uint32_t)coreVersion;
++ (void)submitMouthAmplitude:(float)value;
 
 // 设置回调函数
 - (void)setHitAreaCallback:(HitAreaCallback)callback;
