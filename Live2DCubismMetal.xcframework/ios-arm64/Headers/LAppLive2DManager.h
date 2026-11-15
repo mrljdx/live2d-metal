@@ -170,16 +170,8 @@ typedef NS_ENUM(NSUInteger, SelectTarget)
  */
 - (BOOL)isShowingClickableAreas;
 
-/**
- * @brief 绘制可点击区域
- * @param model
- */
+// Compatibility for native clients that request a single overlay frame or rebuild the hit mesh.
 - (void)drawClickableAreas:(LAppModel*)model;
-
-/**
- * @brief 绘制可点击区域线框
- * @param model
- */
 - (void)setupWireframesForModel:(LAppModel *)model;
 
 /**

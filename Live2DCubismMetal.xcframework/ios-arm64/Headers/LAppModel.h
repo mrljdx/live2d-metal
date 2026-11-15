@@ -9,7 +9,8 @@
 #define LAppModel_h
 
 #import <CubismFramework.hpp>
-#import "LAppLipSyncInput.hpp"
+#include "LAppHitAreas.hpp"
+#include "LAppLipSyncInput.hpp"
 #import <Model/CubismUserModel.hpp>
 #import <ICubismModelSetting.hpp>
 #import <Type/csmRectF.hpp>
@@ -27,6 +28,7 @@ public:
      * @brief コンストラクタ
      */
     LAppModel();
+    LAppHitAreas hitAreas;
 
     /**
      * @brief デストラクタ

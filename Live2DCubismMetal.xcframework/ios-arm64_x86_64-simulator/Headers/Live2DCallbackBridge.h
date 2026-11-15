@@ -20,6 +20,7 @@ typedef void (*MotionFinishedCallback)(void);
 + (BOOL)setParameterOverride:(int64_t)modelId identifier:(NSString * _Nonnull)identifier value:(float)value enabled:(BOOL)enabled;
 + (BOOL)setPartOpacityOverride:(int64_t)modelId identifier:(NSString * _Nonnull)identifier opacity:(float)opacity enabled:(BOOL)enabled;
 + (BOOL)clearModelOverrides:(int64_t)modelId;
++ (int64_t)renderedFrames;
 + (uint32_t)coreVersion;
 + (void)submitMouthAmplitude:(float)value;
 
