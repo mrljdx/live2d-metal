@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Copyright(c) Live2D Inc. All rights reserved.
  *
  * Use of this source code is governed by the Live2D Open Software license
@@ -14,7 +14,7 @@
 #ifdef CSM_TARGET_ANDROID_ES2
 #include <jni.h>
 #include <errno.h>
-#include <GLES2/gl2.h>
+#include <GLES3/gl3.h>
 #include <GLES2/gl2ext.h>
 #endif
 
@@ -320,6 +320,13 @@ private:
      */
     void SetColorChannelUniformVariables(CubismShaderSet* shaderSet, CubismClippingContext_OpenGLES2* contextBuffer);
 
+    /**
+     * @brief   オンデマンドでシェーダプログラムをコンパイル・ロードする
+     *
+     * @param[in]   shaderIndex           ->  _shaderSets のインデックス
+     */
+    void EnsureShaderLoaded(csmInt32 shaderIndex);
+
 #ifdef CSM_TARGET_ANDROID_ES2
 public:
     /**
@@ -330,7 +337,22 @@ public:
      */
     static void SetExtShaderMode(csmBool extMode, csmBool extPAMode);
 
+    /**
+     * @brief   OpenGL ES 3.0 Program Binary キャッシュ保存ディレクトリを設定する
+     */
+    static void SetShaderCacheDirectory(const csmChar* cacheDir);
+
+    /**
+     * @brief   直近の GenerateShaders() 処理時間[ms]およびキャッシュ統計を取得する
+     */
+    static double GetLastShaderInitMs();
+    static csmInt32 GetShaderCacheHits();
+    static csmInt32 GetShaderCacheMisses();
+
 private:
+    GLuint TryLoadProgramBinary(const csmChar* vertShaderSrc, const csmChar* fragShaderSrc);
+    void SaveProgramBinary(GLuint shaderProgram, const csmChar* vertShaderSrc, const csmChar* fragShaderSrc);
+
     static csmBool  s_extMode;      ///< Tegra対応.拡張方式で描画
     static csmBool  s_extPAMode;    ///< 拡張方式のPA設定用の変数
 #endif
